@@ -11,15 +11,19 @@ impl ServiceDefinition for Wazuh {
     fn name(&self) -> &'static str {
         "Wazuh"
     }
+
     fn description(&self) -> &'static str {
-        "Security platform"
+        "Open-source security monitoring and threat detection platform"
     }
+
     fn category(&self) -> ServiceCategory {
-        ServiceCategory::Monitoring
+        ServiceCategory::NetworkSecurity
     }
+
     fn discovery_pattern(&self) -> Pattern<'_> {
-        Pattern::Endpoint(PortType::new_tcp(55000), "/", "wazuh", None)
+        Pattern::Endpoint(PortType::Https, "/app/login", "Wazuh", None)
     }
+
     fn logo_url(&self) -> &'static str {
         "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/wazuh.svg"
     }
